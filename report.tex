@@ -1,0 +1,108 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+\usepackage{natbib}
+\bibliographystyle{apalike}
+
+% --- Code listing style ---
+\definecolor{codebg}{RGB}{245,245,245}
+\definecolor{codegreen}{RGB}{0,128,0}
+\definecolor{codegray}{RGB}{128,128,128}
+\definecolor{codepurple}{RGB}{128,0,128}
+
+\lstset{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    captionpos=b,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{codepurple}\bfseries,
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{codegray},
+    numbersep=8pt,
+    frame=single,
+    rulecolor=\color{codegray},
+    tabsize=2,
+    showstringspaces=false
+}
+
+% --- Header/Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Student ID: 39974529}
+\fancyhead[R]{\small LZIFC005M}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% --- Hyperref setup ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\begin{document}
+
+% ============ TITLE PAGE ============
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Huge\bfseries Cybersecurity Challenges\\in Web Development\par}
+    \vspace{1.5cm}
+    {\Large Technical Report\par}
+    \vspace{2cm}
+    {\large
+    \begin{tabular}{rl}
+        \textbf{Student ID:} & 39974529 \\
+        \textbf{Module Code:} & LZIFC005M \\
+        \textbf{Submission Date:} & \today \\
+    \end{tabular}
+    \par}
+    \vfill
+    {\large Lancaster University\par}
+\end{titlepage}
+
+% ============ TABLE OF CONTENTS ============
+\tableofcontents
+\newpage
+
+\section{Introduction}
+\label{sec:introduction}
+
+\section{Common Web Application Vulnerabilities}
+\label{sec:vulnerabilities}
+
+\subsection{Cross-Site Scripting (XSS)}
+\label{subsec:xss}
+
+\subsection{SQL Injection}
+\label{subsec:sqli}
+
+\section{Mitigation Strategies}
+\label{sec:mitigation}
+
+\section{Real-World Case Study}
+\label{sec:casestudy}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+\newpage
+\bibliography{references}
+
+\end{document}
