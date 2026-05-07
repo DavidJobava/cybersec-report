@@ -81,26 +81,77 @@
 \tableofcontents
 \newpage
 
+% ============ SECTION 1: INTRODUCTION ============
 \section{Introduction}
 \label{sec:introduction}
 
+Web applications have become central to how organisations deliver services and interact with users. From banking portals to e-commerce platforms, almost every sector relies on browser-based software for critical operations. However, this widespread adoption has made web applications a primary target for malicious actors. Web application security refers to the practice of protecting websites and online services from threats that exploit vulnerabilities in their code or infrastructure \citep{owasp_top10}.
+
+The consequences of failing to secure web applications can be severe, with data breaches exposing millions of personal records and causing financial losses, regulatory penalties, and reputational damage. The OWASP Foundation has consistently ranked injection flaws and broken access controls among the most critical risks \citep{owasp_top10}.
+
+This report examines two of the most prevalent web application vulnerabilities---Cross-Site Scripting (XSS) and SQL Injection---and discusses practical defences against each. Section~\ref{sec:vulnerabilities} defines these attack types and explains how they are carried out. Section~\ref{sec:mitigation} outlines key mitigation techniques. Section~\ref{sec:casestudy} then presents a real-world case study that illustrates the potential scale of damage when such vulnerabilities are left unaddressed.
+
+% ============ SECTION 2: VULNERABILITIES ============
 \section{Common Web Application Vulnerabilities}
 \label{sec:vulnerabilities}
+
+Web application vulnerabilities arise when software fails to properly handle user-supplied data. The MITRE Corporation's Common Weakness Enumeration (CWE) catalogue documents hundreds of such weaknesses, many of which relate directly to input handling and output rendering \citep{cwe_mitre}. This section focuses on two of the most frequently exploited categories.
 
 \subsection{Cross-Site Scripting (XSS)}
 \label{subsec:xss}
 
+Cross-Site Scripting, commonly abbreviated as XSS, is an injection vulnerability that allows an attacker to insert malicious client-side scripts into web pages viewed by other users. When a web application includes user input in its HTML output without adequate sanitisation, an attacker can craft input containing JavaScript code that will execute in the browser of anyone who views the affected page \citep{hydara2015}.
+
+There are three main variants of XSS. Reflected XSS occurs when malicious input is immediately returned by the server in a response, typically through a search query or error message. Stored XSS is more dangerous: the malicious script is saved in the application's database and served to every user who accesses the affected content, such as a forum post or user profile. DOM-based XSS involves manipulation of the page's Document Object Model on the client side, without the payload ever reaching the server \citep{stuttard2011}.
+
+The impact of XSS can range from session hijacking and cookie theft to complete account takeover, making it one of the most commonly exploited web vulnerabilities.
+
 \subsection{SQL Injection}
 \label{subsec:sqli}
 
+SQL Injection (SQLi) is an attack in which an adversary manipulates the SQL queries that a web application sends to its database. This occurs when user input is concatenated directly into query strings rather than being treated as data. An attacker who discovers such a flaw can read, modify, or delete database contents \citep{stuttard2011}.
+
+Consider a login form where the application constructs a query by embedding the username and password fields directly into a SQL statement. An attacker could enter a specially crafted string---such as \texttt{' OR '1'='1}---that alters the logic of the query so that it always returns true, bypassing authentication entirely. Figure~\ref{fig:sqli_flow} illustrates the typical stages of a SQL injection attack.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        node distance=1.4cm,
+        every node/.style={font=\small},
+        block/.style={rectangle, draw, fill=blue!8, text width=4cm,
+                      minimum height=1cm, align=center, rounded corners},
+        arrow/.style={-{Stealth[length=3mm]}, thick}
+    ]
+        \node[block] (input) {Attacker enters\\malicious input};
+        \node[block, below=of input] (app) {Application embeds\\input in SQL query};
+        \node[block, below=of app] (db) {Database executes\\manipulated query};
+        \node[block, below=of db] (result) {Sensitive data returned\\or modified};
+
+        \draw[arrow] (input) -- (app);
+        \draw[arrow] (app) -- (db);
+        \draw[arrow] (db) -- (result);
+    \end{tikzpicture}
+    \caption{Typical stages of a SQL injection attack, from malicious input to data compromise.}
+    \label{fig:sqli_flow}
+\end{figure}
+
+SQL injection remains one of the most dangerous web vulnerabilities. The OWASP Top Ten has listed injection attacks at or near the top of its rankings in every edition since 2003 \citep{owasp_top10}.
+
+% ============ SECTION 3: MITIGATION (todo) ============
 \section{Mitigation Strategies}
 \label{sec:mitigation}
+
+% TODO: write mitigation content
 
 \section{Real-World Case Study}
 \label{sec:casestudy}
 
+% TODO: write case study
+
 \section{Conclusion}
 \label{sec:conclusion}
+
+% TODO: write conclusion
 
 \newpage
 \bibliography{references}
