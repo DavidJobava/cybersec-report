@@ -141,7 +141,46 @@ SQL injection remains one of the most dangerous web vulnerabilities. The OWASP T
 \section{Mitigation Strategies}
 \label{sec:mitigation}
 
-% TODO: write mitigation content
+Defending against web application attacks requires a layered approach that addresses vulnerabilities at multiple points in the software stack. Table~\ref{tab:mitigations} summarises the key defences for the vulnerabilities discussed in Section~\ref{sec:vulnerabilities}.
+
+\begin{table}[ht]
+    \centering
+    \caption{Summary of mitigation techniques for common web application vulnerabilities.}
+    \label{tab:mitigations}
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        \textbf{Vulnerability} & \textbf{Mitigation} & \textbf{Description} \\
+        \midrule
+        XSS & Output encoding & Escape HTML entities before rendering \\
+        XSS & Content Security Policy & Restrict script sources via HTTP headers \\
+        XSS & Input validation & Reject or sanitise unexpected input \\
+        \midrule
+        SQL Injection & Parameterised queries & Separate SQL logic from data \\
+        SQL Injection & ORM usage & Abstract database access safely \\
+        SQL Injection & Least privilege & Limit database account permissions \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Parameterised queries} are the most effective defence against SQL injection. Rather than concatenating user input into SQL strings, parameterised queries (also called prepared statements) treat all input as data, never as executable code. This means that even if an attacker submits a malicious payload, it will be interpreted as a literal string value by the database engine \citep{stuttard2011}. Listing~\ref{lst:sqli_example} demonstrates the difference between a vulnerable query and a parameterised version in Python.
+
+\begin{lstlisting}[language=Python, caption={Vulnerable vs.\ parameterised SQL query in Python.}, label={lst:sqli_example}]
+# VULNERABLE: user input concatenated directly
+query = "SELECT * FROM users WHERE name = '" + username + "'"
+cursor.execute(query)
+
+# SAFE: parameterised query using placeholder
+query = "SELECT * FROM users WHERE name = %s"
+cursor.execute(query, (username,))
+\end{lstlisting}
+
+In the vulnerable version shown in Listing~\ref{lst:sqli_example}, an attacker could supply a username value that breaks out of the string literal and alters the query logic. The parameterised version prevents this because the database driver handles escaping automatically.
+
+\textbf{Output encoding} is the primary defence against XSS. Before rendering user-supplied content in HTML, the application should convert dangerous characters---such as \texttt{<}, \texttt{>}, and \texttt{\&}---into their HTML entity equivalents. Modern frameworks including Django, React, and ASP.NET perform this encoding by default, but developers must be careful when using features that bypass it.
+
+\textbf{Content Security Policy (CSP)} provides an additional layer of protection. By sending a \texttt{Content-Security-Policy} HTTP header, a server can instruct the browser to only execute scripts from trusted origins. For detailed guidance on configuring CSP headers, see the Mozilla Developer Network documentation at \url{https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP}.
+
+\textbf{Input validation} should be applied at both the client and server side. Server-side validation is essential since client-side checks can be bypassed trivially. Input should be checked for expected type, length, and format. A whitelist approach---accepting only known-good patterns---is more secure than blacklisting known-bad patterns \citep{owasp_top10}.
 
 \section{Real-World Case Study}
 \label{sec:casestudy}
