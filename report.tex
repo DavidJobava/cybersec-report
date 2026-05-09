@@ -182,15 +182,23 @@ In the vulnerable version shown in Listing~\ref{lst:sqli_example}, an attacker c
 
 \textbf{Input validation} should be applied at both the client and server side. Server-side validation is essential since client-side checks can be bypassed trivially. Input should be checked for expected type, length, and format. A whitelist approach---accepting only known-good patterns---is more secure than blacklisting known-bad patterns \citep{owasp_top10}.
 
-\section{Real-World Case Study}
+\section{Real-World Case Study: The Equifax Data Breach}
 \label{sec:casestudy}
 
-% TODO: write case study
+The 2017 Equifax data breach serves as a stark reminder of the consequences of inadequate web application security. Equifax, one of the three largest consumer credit reporting agencies in the United States, suffered a breach that exposed the personal information of approximately 147 million individuals, including names, Social Security numbers, dates of birth, and addresses \citep{equifax_breach}.
+
+The root cause was a known vulnerability in Apache Struts, an open-source web application framework used by Equifax. The specific flaw (CVE-2017-5638) allowed remote code execution through crafted HTTP requests. A patch had been available for over two months before the breach was discovered, but Equifax had failed to apply it to the affected systems. The attackers exploited this oversight to gain access to internal databases over a period of approximately 76 days before the intrusion was detected.
+
+The aftermath was substantial. Equifax agreed to a settlement of up to 700 million US dollars, and multiple senior executives resigned. The U.S.\ Government Accountability Office published a detailed report outlining the failures and recommending improvements \citep{equifax_breach}.
+
+This case study reinforces several of the principles discussed in Section~\ref{sec:mitigation}. Timely patching, proper vulnerability management, and network segmentation could each have prevented or limited the breach. It also illustrates that web application security is not solely a technical matter---it requires organisational commitment to processes such as asset inventory, patch management, and incident response planning.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-% TODO: write conclusion
+Web application security is a fundamental concern for any organisation operating online services. Vulnerabilities such as Cross-Site Scripting and SQL Injection remain widespread and can have severe consequences when exploited. The defences discussed---parameterised queries, output encoding, Content Security Policies, and input validation---are well-established and straightforward to implement. Yet, as the Equifax breach illustrates, even basic security practices are sometimes neglected.
+
+For web developers, security must be considered at every stage of the development lifecycle. A defence-in-depth strategy that combines secure coding practices, automated testing, and organisational processes offers the most robust protection against the evolving threat landscape.
 
 \newpage
 \bibliography{references}
