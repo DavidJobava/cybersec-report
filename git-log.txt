@@ -1,0 +1,7 @@
+176277c Export git log and prepare repository for submission
+da27612 Compile final PDF and verify all cross-references and citations resolve
+d56a6c4 Write Equifax case study section and conclusion, add GAO source to bibliography
+feb77bb Add mitigation strategies section with comparison table and Python code example
+ad6efc2 Write introduction and vulnerability sections with XSS, SQL injection, and flow diagram
+88f6af3 Add document structure with title page, TOC, section headings, and initial bibliography
+a047a64 Initial commit: add project README and .gitignore
