@@ -111,7 +111,7 @@ The impact of XSS can range from session hijacking and cookie theft to complete 
 
 SQL Injection (SQLi) is an attack in which an adversary manipulates the SQL queries that a web application sends to its database. This occurs when user input is concatenated directly into query strings rather than being treated as data. An attacker who discovers such a flaw can read, modify, or delete database contents \citep{stuttard2011}.
 
-Consider a login form where the application constructs a query by embedding the username and password fields directly into a SQL statement. An attacker could enter a specially crafted string---such as \texttt{' OR '1'='1}---that alters the logic of the query so that it always returns true, bypassing authentication entirely. Figure~\ref{fig:sqli_flow} illustrates the typical stages of a SQL injection attack.
+Consider a login form where the application constructs a query by embedding the username and password fields directly into a SQL statement. An attacker could enter a specially crafted string---such as \texttt{' OR '1'='1'}---that alters the logic of the query so that it always returns true, bypassing authentication entirely. Figure~\ref{fig:sqli_flow} illustrates the typical stages of a SQL injection attack.
 
 \begin{figure}[ht]
     \centering
@@ -137,7 +137,7 @@ Consider a login form where the application constructs a query by embedding the 
 
 SQL injection remains one of the most dangerous web vulnerabilities. The OWASP Top Ten has listed injection attacks at or near the top of its rankings in every edition since 2003 \citep{owasp_top10}.
 
-% ============ SECTION 3: MITIGATION (todo) ============
+% ============ SECTION 3: MITIGATION ============
 \section{Mitigation Strategies}
 \label{sec:mitigation}
 
@@ -182,6 +182,7 @@ In the vulnerable version shown in Listing~\ref{lst:sqli_example}, an attacker c
 
 \textbf{Input validation} should be applied at both the client and server side. Server-side validation is essential since client-side checks can be bypassed trivially. Input should be checked for expected type, length, and format. A whitelist approach---accepting only known-good patterns---is more secure than blacklisting known-bad patterns \citep{owasp_top10}.
 
+% ============ SECTION 4: CASE STUDY ============
 \section{Real-World Case Study: The Equifax Data Breach}
 \label{sec:casestudy}
 
@@ -193,6 +194,7 @@ The aftermath was substantial. Equifax agreed to a settlement of up to 700 milli
 
 This case study reinforces several of the principles discussed in Section~\ref{sec:mitigation}. Timely patching, proper vulnerability management, and network segmentation could each have prevented or limited the breach. It also illustrates that web application security is not solely a technical matter---it requires organisational commitment to processes such as asset inventory, patch management, and incident response planning.
 
+% ============ SECTION 5: CONCLUSION ============
 \section{Conclusion}
 \label{sec:conclusion}
 
